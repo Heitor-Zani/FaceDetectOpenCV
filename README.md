@@ -34,7 +34,7 @@ FaceDetectOpenCV/
 │           └── FaceDetection.java
 ├── foto_teste.jpg
 ├── haarcascade_frontalface_default.xml
-├── pom.xml
+└── pom.xml
 ```
 
 ## Como executar

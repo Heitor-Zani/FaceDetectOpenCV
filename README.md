@@ -35,7 +35,6 @@ FaceDetectOpenCV/
 ├── foto_teste.jpg
 ├── haarcascade_frontalface_default.xml
 ├── pom.xml
-└── README.md
 ```
 
 ## Como executar
@@ -43,14 +42,9 @@ FaceDetectOpenCV/
 1. Instale o Java JDK 17 ou superior.
 2. Instale o Maven.
 3. Clone este repositório.
-4. Verifique se os arquivos `foto_teste.jpg` e `haarcascade_frontalface_default.xml` estão na raiz do projeto.
+4. Verifique se os arquivos `foto_teste.jpg`, `pom.xml` e `haarcascade_frontalface_default.xml` estão na raiz do projeto.
 5. Abra o terminal na pasta do projeto.
-6. Compile e execute a aplicação:
-
-```bash
-mvn compile
-mvn org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass="FaceDetection"
-```
+6. Compile e execute a aplicação.
 
 Após a execução, a imagem processada será salva como `resultado.jpg` na raiz do projeto.
 

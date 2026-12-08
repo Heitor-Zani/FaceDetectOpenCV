@@ -1,17 +1,14 @@
-// FaceDetection.java
-// Programa simples e independente para detectar rostos em uma imagem usando OpenCV.
 
 import org.opencv.core.*;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
+
 public class FaceDetection {
     public static void main(String[] args) {
-        // Carrega a biblioteca nativa do OpenCV
-        System.loadLibrary(Core.NATIVE_LIBRARY_NAME);
+        nu.pattern.OpenCV.loadLocally();
 
-        // Caminho do classificador Haar Cascade (ajuste se necessário)
         String cascadePath = "haarcascade_frontalface_default.xml";
         CascadeClassifier faceDetector = new CascadeClassifier(cascadePath);
 
@@ -20,7 +17,6 @@ public class FaceDetection {
             return;
         }
 
-        // Caminho da imagem de entrada (coloque sua imagem aqui)
         String imagePath = "foto_teste.jpg";
         Mat image = Imgcodecs.imread(imagePath);
 
@@ -29,31 +25,34 @@ public class FaceDetection {
             return;
         }
 
-        // Converte para escala de cinza (melhora a detecção)
         Mat gray = new Mat();
         Imgproc.cvtColor(image, gray, Imgproc.COLOR_BGR2GRAY);
-        Imgproc.equalizeHist(gray, gray);
 
-        // Detecta as faces
+        int minFaceSize = (int) (gray.cols() * 0.20);
+
         MatOfRect faces = new MatOfRect();
-        faceDetector.detectMultiScale(gray, faces, 1.1, 3, 0,
-                new Size(30, 30), new Size());
+        faceDetector.detectMultiScale(
+            gray,
+            faces,
+            1.05,
+            3,
+            0,
+            new Size(minFaceSize, minFaceSize), // Escala automaticamente com a foto
+            new Size()
+        );
 
-        // Mostra o número de rostos detectados
         System.out.println("Faces detectadas: " + faces.toArray().length);
 
-        // Desenha retângulos ao redor das faces
-        for (Rect face : faces.toArray()) {
-            Imgproc.rectangle(
-                    image,
-                    new Point(face.x, face.y),
-                    new Point(face.x + face.width, face.y + face.height),
-                    new Scalar(0, 255, 0),
-                    2
-            );
-        }
+        for (org.opencv.core.Rect face : faces.toArray()) {
+    Imgproc.rectangle(
+            image,
+            new Point(face.x, face.y),
+            new Point(face.x + face.width, face.y + face.height),
+            new Scalar(0, 255, 0),
+            2
+    );
+}
 
-        // Salva a imagem com os retângulos desenhados
         String outputPath = "resultado.jpg";
         Imgcodecs.imwrite(outputPath, image);
 
